@@ -1,4 +1,4 @@
-# Juke Music 0.1.1
+# Juke Music 0.1.2
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -15,7 +15,7 @@ The demo has fictional metadata, original synthesized 18-second audio clips, and
 
 Click the gear → Sign in with Plex. Allow the popup, authorize with Plex, and select the server/music library. Alternatively enter a trusted HTTPS Plex endpoint and access token in Advanced. The server must allow browser requests (CORS) from your app origin. Plain LAN HTTP is blocked from GitHub Pages; secure plex.direct endpoints or an HTTPS reverse proxy can help. Browser private-network restrictions may also apply. Never disable browser security or publish a token.
 
-Remember sign-in is off by default. It stores tokens in local browser storage only when explicitly enabled. A remembered connection reloads its cached metadata while attempting a refresh. Sign out clears local Plex metadata and audio downloads; Demo mode clears remembered credentials but retains the cache until sign-out. The service worker caches only static app files, never token-bearing Plex requests. Media URLs may include Plex tokens because HTML audio/image elements cannot set custom headers; do not share those URLs. Use a trusted personal device.
+Remember sign-in is off by default. It stores tokens in local browser storage only when explicitly enabled. A remembered connection reloads cached metadata immediately and refreshes when stale (15 minutes). Sign out clears local Plex metadata and audio downloads; Demo mode clears remembered credentials but retains the cache until sign-out. The service worker caches only static app files, never token-bearing Plex requests. Media URLs may include Plex tokens because HTML audio/image elements cannot set custom headers; do not share those URLs. Use a trusted personal device.
 
 ## Included / experimental
 - PIN authentication and server discovery (secure local, remote, relay probing), manual HTTPS connection, music library selector.
@@ -23,9 +23,15 @@ Remember sign-in is off by default. It stores tokens in local browser storage on
 - IndexedDB metadata and explicit per-song offline downloads (song menu); browser quotas/eviction apply. The offline library can be reopened after reload only if Remember sign-in is enabled. Offline audio codec support depends on the browser.
 - PWA shell, manifest, app icons, version.json, light/dark layouts.
 
-The browser client is newly implemented from the prior Juke architecture, not a direct source port. Live Plex authorization, streaming, transcode, CORS and iOS background playback require testing against a real server/device. No automatic rolling two-song cache, writable playlists/ratings, queue restoration, gapless playback, artwork persistence, or Cover Flow in this build. These are follow-up passes. No proxy included. When shipping future versions, update version.json, service worker cache name and visible version together.
+The browser client is newly implemented from the prior Juke architecture, not a direct source port. Live Plex authorization, streaming, transcode, CORS and iOS background playback require testing against a real server/device. No automatic rolling two-song cache, writable playlists/ratings, queue restoration, gapless playback, or Cover Flow in this build. These are follow-up passes. No proxy included. When shipping future versions, update version.json, service worker cache name and visible version together.
 
 ## 0.1.1 — Build 2
 - Replaced toolbar and library navigation glyphs with inline SVG icons.
 - Enlarged playback and settings icons and extended the desktop volume slider.
 - Updated the PWA shell cache to refresh installed clients.
+
+## 0.1.2 — Build 3
+- Persistent account/server-scoped IndexedDB snapshots for song metadata, playlist lists and opened playlist contents. Artists, albums, genres and smart views derive from the cached tracks.
+- Cache-first startup; stale snapshots refresh while the app is open and visible. Manual Refresh Library forces a sync without stopping playback or resetting the current view. Failed refreshes retain the last successful snapshot.
+- Lazy album artwork caching, deduplicated concurrent requests, maximum four requests at a time, 150 MB artwork cap (oldest saved images evicted first). Explicit song downloads remain separate. Artwork requires readable CORS responses; direct image fallback is not guaranteed offline.
+- Settings shows cache size and last library sync. Remember sign-in is required to reopen a Plex library after reload. Sign out clears stored Plex data. Browser storage eviction remains possible. Existing audio downloads are preserved by the database upgrade. Older unscoped metadata snapshots are not reused; one successful online sync is required after upgrading.
