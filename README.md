@@ -1,4 +1,4 @@
-# Juke Music 0.1.4
+# Juke Music 0.1.5
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -44,8 +44,8 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Animated navigation, pane changes, queue entrance, dialogs, menus, toast and interaction states; reduced-motion preference respected.
 - Verification: Node syntax checks, deterministic queue tests, fixture-based Plex mix retrieval and isolated Chromium demo interaction tests passed. Live Plex and real service-worker deployment/updates were not tested in this environment.
 
-## 0.1.4 — Build 5
-- New modern visual pass: frosted-glass/translucent chrome across the header, sidebar, queue, dialogs, footer, menus and playback display.
-- Subtle window tinting, softer shadows, brighter controls and translucent sticky table headers while preserving readable content rows.
-- Theme labels updated to Glass Light and Glass Dark. Service-worker/version metadata updated for deployed PWA refreshes.
-- This pass intentionally focuses on the app chrome; the core content layouts and interaction model are unchanged.
+## 0.1.5 — Build 6
+- Restores the Build 4 Classic Light and Classic Dark styles. Frosty is opt-in and adapts Folio Notes' neutral gray glass and pill material without outlines or gradients.
+- Independent sidebar navigation and scroll memory per tab/playlist for the open session; artist and album pane scroll positions are tracked separately.
+- Local playback snapshots save queue IDs/order, current song, elapsed position, shuffle and repeat. Restored playback is paused until Play. Save every five seconds while listening, plus pause, seek and page exit. Plex restoration requires Remember sign-in; sign-out clears Plex playback snapshots. Only IDs present in the current library are restored. No stream URLs or tokens in playback snapshots.
+- No changes to the IndexedDB schema, library cache or offline audio.
