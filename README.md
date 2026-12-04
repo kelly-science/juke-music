@@ -1,4 +1,4 @@
-# Juke Music 0.1.6
+# Juke Music 0.1.7
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -54,3 +54,8 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Reuses artist, album and song pane DOM when their data has not changed. Playback updates song selection and indicators without rebuilding the library. Genuine navigation retains detail-pane transitions.
 - Frosty only: shared 10px radius for player, artwork and selection highlights; translucent header and view controls above the scrolling content; measured header insets and sticky table headings; subtle neutral material separation for sidebar and browser panes. Classic themes retain their layout and styling.
 - No changes to Plex authentication, library caches or playback-session storage.
+
+## 0.1.7 — Build 8
+- Retain now-playing artwork when its source and album image path are unchanged, including play/pause and same-album track changes.
+- Reconcile Up Next rows by track identity and occurrence; defer queue rendering when hidden. Preserve existing artwork elements and only request new images as needed.
+- Remove the title strip and move Settings to the server row (gear icon). All three themes retain their styles.

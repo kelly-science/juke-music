@@ -111,3 +111,11 @@ html[data-theme=frosty] .track-table tbody tr.selected td{background:var(--pill)
 html[data-theme=frosty] #content,html[data-theme=frosty] .browse-panel{padding-top:0}
 html[data-theme=frosty] #content:not(:has(>.library-browser))::before,
 html[data-theme=frosty] .browse-panel::before{content:'';display:block;height:var(--content-inset);pointer-events:none}
+
+/* Build 8: compact player chrome; Settings belongs to the server row. */
+.toolbar{padding-top:10px;padding-bottom:10px}
+#connectQuick{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;padding:6px;border-radius:8px}
+#connectQuick .glyph{width:21px;height:21px}
+#connectQuick:hover{background:var(--hover)}
+html[data-theme=frosty] #connectQuick{border-radius:999px}
+@media(max-width:650px){.toolbar{padding-top:7px;padding-bottom:7px}}
