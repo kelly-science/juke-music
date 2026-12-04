@@ -1,4 +1,4 @@
-# Juke Music 0.1.0
+# Juke Music 0.1.1
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -24,3 +24,8 @@ Remember sign-in is off by default. It stores tokens in local browser storage on
 - PWA shell, manifest, app icons, version.json, light/dark layouts.
 
 The browser client is newly implemented from the prior Juke architecture, not a direct source port. Live Plex authorization, streaming, transcode, CORS and iOS background playback require testing against a real server/device. No automatic rolling two-song cache, writable playlists/ratings, queue restoration, gapless playback, artwork persistence, or Cover Flow in this build. These are follow-up passes. No proxy included. When shipping future versions, update version.json, service worker cache name and visible version together.
+
+## 0.1.1 — Build 2
+- Replaced toolbar and library navigation glyphs with inline SVG icons.
+- Enlarged playback and settings icons and extended the desktop volume slider.
+- Updated the PWA shell cache to refresh installed clients.
