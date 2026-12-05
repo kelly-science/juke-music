@@ -617,3 +617,30 @@ html:is([data-theme=frosty],[data-theme=frosty-light]) .chrome{z-index:6}
 .queue-row.queue-drop-before::before{top:0}.queue-row.queue-drop-after::after{bottom:0}
 .queue-drag-label{position:fixed;z-index:100;pointer-events:none;max-width:min(250px,65vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 12px;box-shadow:0 3px 12px var(--shadow);font-weight:600}
 body.queue-reordering{cursor:grabbing}
+
+/* Build 19: in-canvas settings, mounted independently of the library view. */
+main.settings-open > :is(.viewbar,#notice,#content){display:none!important}
+#settingsPage{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--bg);text-align:left;overflow:hidden}
+.settings-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px 14px;border-bottom:1px solid var(--border);background:var(--chrome);flex:none}
+.settings-header h1{margin:0}.settings-header button{display:flex;align-items:center;gap:5px;white-space:nowrap}.settings-header .glyph,.settings-category .glyph{width:18px;height:18px;flex:none}
+.settings-layout{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);flex:1;min-height:0;min-width:0;overflow:hidden}
+.settings-categories{display:flex;flex-direction:column;gap:4px;padding:14px 10px;overflow:auto;background:var(--side);border-right:1px solid var(--border);min-width:0}
+.settings-category{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;width:100%;padding:10px 12px;border:0;background:transparent;box-shadow:none;color:var(--text);border-radius:7px;white-space:normal;line-height:1.3}
+.settings-category[aria-pressed=true]{background:var(--blue);color:#fff}.settings-category:not([aria-pressed=true]):hover{background:var(--hover)}
+.settings-body{min-width:0;min-height:0;overflow:auto;padding:26px clamp(18px,4vw,48px) 40px;background:var(--bg)}
+.settings-section{max-width:720px;margin:0 auto}.settings-section h3{font-size:19px;margin:0 0 14px}.settings-section hr+h3{margin-top:24px}.settings-section select{max-width:440px}.settings-section input:not([type=checkbox]){max-width:600px}.settings-section .button-row{flex-wrap:wrap}.settings-section p{overflow-wrap:anywhere}
+html:is([data-theme=frosty],[data-theme=frosty-light]) #settingsPage{padding-top:var(--chrome-height);background:var(--list-material)}
+html:is([data-theme=frosty],[data-theme=frosty-light]) .settings-header{background:var(--header-glass);backdrop-filter:var(--frost-blur);-webkit-backdrop-filter:var(--frost-blur);border-color:var(--panel-edge)}
+html:is([data-theme=frosty],[data-theme=frosty-light]) .settings-categories{background:var(--frost);border-color:var(--panel-edge)}
+html:is([data-theme=frosty],[data-theme=frosty-light]) .settings-body{background:var(--list-material)}
+html:is([data-theme=frosty],[data-theme=frosty-light]) .settings-category[aria-pressed=true] .glyph{color:var(--control-lit)}
+html[data-theme=leopard] .settings-categories{background:#dce2e9;padding:10px 0}.settings-category span{min-width:0}
+html[data-theme=leopard] .settings-category{border-radius:0}html[data-theme=leopard] .settings-category[aria-pressed=true]{background:var(--leopard-selection);color:white}
+html[data-theme=leopard] .settings-body{background:#fff}html[data-theme=leopard] .settings-header{background:linear-gradient(#f4f4f4,#d8d8d8)}
+@media(max-width:650px){.settings-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.settings-categories{flex-direction:row;gap:4px;padding:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--border)}.settings-category{width:auto;flex:none;white-space:nowrap;padding:9px 12px}.settings-body{padding:20px 16px 30px}.settings-header{padding:12px 14px}}
+
+/* Flat Frosty category rows, consistent with the music sidebar. */
+html:is([data-theme=frosty],[data-theme=frosty-light]) .settings-category:not([aria-pressed=true]){background:transparent;color:var(--text)}
+html:is([data-theme=frosty],[data-theme=frosty-light]) .settings-category:not([aria-pressed=true]):hover{background:var(--hover)}
+#settingsPage{container-type:inline-size}
+@container (max-width:470px){.settings-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.settings-categories{flex-direction:row;gap:4px;padding:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--border)}.settings-category{width:auto;flex:none;white-space:nowrap;padding:9px 12px}.settings-body{padding:20px 16px 30px}}

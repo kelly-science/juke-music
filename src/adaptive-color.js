@@ -53,10 +53,18 @@ export function paletteFromPixels(data,w,h){
   }
   const all=clusters(whole);if(!all.length)return null;
   const perimeter=clusters(edge),dominant=all[0];
-  // A colorful accent must cover a meaningful part of the artwork, not just a
-  // small logo or highlight. Neutral artwork is allowed to remain neutral.
-  const colorful=all.filter(c=>chroma(c.lab)>=.045&&c.share>=.10&&c.weight>=dominant.weight*.22);
-  const score=c=>c.weight*(1+Math.min(.65,chroma(c.lab)*2.5))*(.85+.15*Math.sin(Math.PI*c.lab[0]));
+  const background=perimeter[0]||dominant;
+  const chromaticDistance=c=>Math.hypot(c.lab[1]-background.lab[1],c.lab[2]-background.lab[2]);
+  // An accent should be visibly different from the glass tint, not merely
+  // the largest hue in the image. Coverage prevents tiny logos winning.
+  // Allow smaller coherent regions (>= 3.5%); prioritize hue/chroma separation.
+  const distinct=all.filter(c=>c.share>=.035&&chroma(c.lab)>=.055&&chromaticDistance(c)>=.055&&dist(c.lab,background.lab)>=.085**2);
+  const score=c=>Math.sqrt(c.share)*(0.45+Math.min(.30,chroma(c.lab))*3)*(0.40+Math.min(.35,chromaticDistance(c))*4);
+  distinct.sort((a,b)=>score(b)-score(a));
+  const colorful=all.filter(c=>c.share>=.055&&chroma(c.lab)>=.045);
   colorful.sort((a,b)=>score(b)-score(a));
-  return {accent:(colorful[0]||dominant).rgb,glass:(perimeter[0]||dominant).rgb};
+  // Truly monochromatic artwork stays faithful to its own palette. A
+  // luminance-distinct neutral is useful when no chromatic accent exists.
+  const tonal=all.filter(c=>c.share>=.08&&Math.abs(c.lab[0]-background.lab[0])>=.20).sort((a,b)=>b.share-a.share);
+  return {accent:(distinct[0]||colorful[0]||tonal[0]||dominant).rgb,glass:background.rgb};
 }

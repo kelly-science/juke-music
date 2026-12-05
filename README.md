@@ -1,4 +1,4 @@
-# Juke Music 0.1.11
+# Juke Music 0.1.18
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -121,3 +121,6 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Conservative detection of narrow, uniform black/white artwork frames with a clear interior boundary. Ambiguous or colored frames are retained.
 - Contrast safeguards adjust active glyph colors and dark filled controls against computed palette surfaces. Actual translucent compositing depends on browser and underlying content.
 - Existing 48px artwork sample, 64-entry in-memory palette cache, theme restrictions and stored preferences remain unchanged. No new network requests or database migration.
+
+## Build 19
+Settings now opens in the main canvas, with Appearance, Playback, Plex Connection, Library Cache, Offline & Storage, and About & Updates categories. Adaptive Color favors distinct, representative artwork accents while retaining perimeter-weighted glass.

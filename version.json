@@ -1,6 +1,6 @@
 {
-  "version": "0.1.17",
-  "build": 18,
+  "version": "0.1.18",
+  "build": 19,
   "name": "Juke Music",
-  "notes": "Adaptive Color 2.0: perimeter-weighted glass, perceptual palette and contrast safeguards"
+  "notes": "In-canvas categorized settings and more distinct artwork control accents"
 }
