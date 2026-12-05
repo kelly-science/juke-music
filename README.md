@@ -109,3 +109,9 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Short-list bounce uses a damped frame-based spring with up to 48px travel. Wheel input is passive and bounded; touch retains direct rubber-band feedback.
 - Temporary translated overflow is clipped and the bounce resets on focus loss, backgrounding, pointer interaction, reduced-motion changes or a list becoming scrollable.
 - No changes to Plex, playlists, queues or the storage schema.
+
+## 0.1.16 — Build 17
+- Removed the custom short-list bounce; native scrolling is restored. Elastic Glass press animations remain.
+- Sidebar navigation retains button elements during view switches, and both Frosty themes scroll sidebar content behind the glass title bar.
+- Up Next supports pointer drag handles, auto-scroll, and keyboard Up/Down reordering. The playing track and played prefix are preserved; manual order becomes the shuffle baseline.
+- Existing storage schema and Plex integration are unchanged.

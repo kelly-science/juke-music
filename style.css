@@ -583,12 +583,6 @@ html:is([data-theme=frosty],[data-theme=frosty-light]) .mix-field input[type=tex
 html[data-theme=leopard] .mix-seed[aria-pressed=true]{background:var(--leopard-selection,linear-gradient(#78a3d4,#376bb0));color:white}html[data-theme=leopard] .mix-seed:hover:not([aria-pressed=true]){background:var(--leopard-hover)}
 @media(max-width:760px){.mix-builder{display:flex;flex-direction:column;height:auto;min-height:100%}.mix-picker{border-right:0;border-bottom:1px solid var(--border)}.mix-seed-scroll{height:clamp(180px,34dvh,320px);flex:none}.mix-config{overflow:visible;padding-inline:16px}.mix-section-head{padding-inline:16px}}
 
-/* Build 16: damped short-list bounce. Clip temporary translated overflow so
-   wheel gestures cannot create a real scroll offset. The frame loop unlocks
-   the scrollport as soon as it settles or the list becomes scrollable. */
-.bounce-active{overflow-y:hidden!important;overscroll-behavior-y:contain}
-.bounce-active>*{translate:0 var(--short-bounce-y,0px);transition-property:none!important}
-@media(prefers-reduced-motion:reduce){.bounce-active>*{translate:none!important}}
 .playlist-dialog{width:min(650px,calc(100vw - 26px))}
 .playlist-picker{max-height:min(45dvh,420px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:7px;margin:10px 0}
 .playlist-choice,.playlist-edit-row{display:flex;align-items:center;gap:9px;padding:9px 8px;border-bottom:1px solid var(--border);min-width:0}
@@ -606,3 +600,20 @@ html[data-theme=leopard] #editPlaylist{font-size:12px;padding:5px 8px;background
 .library-context button:focus-visible{outline-offset:-2px}
 html[data-theme=leopard] .library-context button:hover:not(:disabled){background:linear-gradient(#dce0e4,#c9cdd2);color:#222}
 .playlist-dialog progress{width:100%;height:12px;accent-color:var(--blue)}
+
+/* v28: native scrolling; Frosty sidebar scrolls under the glass. */
+html:is([data-theme=frosty],[data-theme=frosty-light]) #sidebar{overflow-y:auto;overflow-x:hidden;scroll-padding-top:var(--chrome-height);padding-top:0;scrollbar-width:thin}
+html:is([data-theme=frosty],[data-theme=frosty-light]) #sidebar::before{content:"";display:block;flex:0 0 var(--chrome-height);pointer-events:none}
+html:is([data-theme=frosty],[data-theme=frosty-light]) #sidebar>:is(.source,#nav,.sidebar-foot){flex-shrink:0}
+html:is([data-theme=frosty],[data-theme=frosty-light]) #nav{overflow:visible;flex:none}
+html:is([data-theme=frosty],[data-theme=frosty-light]) .chrome{z-index:6}
+/* Queue drag handles do not participate in the press deformation. */
+.queue-row{position:relative}
+.queue-row .queue-grip{display:grid;place-items:center;flex:0 0 22px;width:22px;min-height:32px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--sub);touch-action:none;cursor:grab}
+.queue-row .queue-grip:active{transform:none;cursor:grabbing}
+.queue-grip .glyph{width:17px;height:17px;pointer-events:none}
+.queue-row.queue-dragging{opacity:.42}
+.queue-row.queue-drop-before::before,.queue-row.queue-drop-after::after{content:"";position:absolute;left:5px;right:5px;height:2px;background:var(--blue);border-radius:2px;z-index:2;pointer-events:none}
+.queue-row.queue-drop-before::before{top:0}.queue-row.queue-drop-after::after{bottom:0}
+.queue-drag-label{position:fixed;z-index:100;pointer-events:none;max-width:min(250px,65vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 12px;box-shadow:0 3px 12px var(--shadow);font-weight:600}
+body.queue-reordering{cursor:grabbing}
