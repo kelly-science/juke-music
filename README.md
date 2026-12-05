@@ -86,3 +86,10 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Double-tap/pinch zoom suppression where supported; normal scrolling and editable-field selection remain available. Browser accessibility overrides can still apply.
 - New orange speaker PWA icon at 192px, 512px and 180px Apple touch size. Existing installations may retain the old icon until reinstalled.
 - Updated app version and service-worker shell cache. Existing preferences are retained; fresh installs default to Leopard.
+
+## Build 13 — Artist and Album Mix Builders
+- Discover → Artist Mix Builder or Album Mix Builder: select up to 12 seeds, set duration and discovery, optionally favor ratings/play counts. Generate, then Play Mix (with queue replacement confirmation).
+- Uses Plex `/library/metadata/{id}/nearest` for sonic similarity, not Plexamp’s unverified private multi-seed endpoint. Previously cached tracks lacking parent IDs use track-level nearest results. Only tracks in the active library are included. Discovery is a target proportion, not a guarantee. If analysis is unavailable, generation falls back to selected items and reports it.
+- Save Mix stores a reusable recipe in existing IndexedDB metadata, scoped to the current library/account. Save to Plex creates a normal audio playlist containing the generated songs (not a Plexamp station).
+- Continuous mode generates successive two-hour batches from the same candidate pool as playback reaches the end, while the current app session is open. It may repeat songs across batches. Clearing/replacing the queue stops continuous mode. The existing rolling audio cache covers queued songs.
+- No database schema change; existing themes, preferences, credentials and downloads are retained.
