@@ -1,4 +1,4 @@
-# Juke Music 0.1.9
+# Juke Music 0.1.10
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -72,3 +72,9 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Browser persistence request, quota estimate, eviction of disposable caches only, bounded downloads, quota retry. Explicit downloads and metadata are never automatically evicted by this app. Browser may still clear site storage. IndexedDB upgrade preserves existing stores.
 - Full artwork prefetch skips already-saved keys and does not evict existing media just to fill the cache. If space runs out, further artwork is skipped; normal browsing can still replace older artwork.
 - Validation: syntax checks and fixture-based cache logic tests passed. Browser navigation was blocked by environment policy; live Plex, Safari and end-to-end playback were not verified.
+
+## 0.1.10 — Build 11
+- Virtualized artist, album and track lists mount viewport rows plus overscan; full collection remains available to playback. Cached per-view sorting and group indexes reduce repeated processing.
+- Plex 256px JPEG thumbnails replace original artwork requests. Existing artwork can be cleared separately in Settings to reclaim space; old artwork remains available as an offline fallback. Prefetch is optional.
+- Removed the full-content opacity animation on navigation. Existing audio caches and sign-in are retained. Sign-out now clears temporary queue audio as well.
+- On upgrade, automatic bulk artwork prefetch is switched off once (can be re-enabled). The in-memory image URL cache is also limited to 256 entries. Large queues are virtualized.

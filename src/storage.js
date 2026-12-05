@@ -7,7 +7,7 @@ export const put=(s,k,v)=>op(s,'readwrite',o=>o.put(v,k));
 export const del=(s,k)=>op(s,'readwrite',o=>o.delete(k));
 export const keys=s=>op(s,'readonly',o=>o.getAllKeys());
 export const all=s=>op(s,'readonly',o=>o.getAll());
-export async function clearPlex(){for(const s of ['metadata','artwork','audio'])await op(s,'readwrite',o=>o.clear())}
+export async function clearPlex(){for(const s of ['metadata','artwork','audio','rollingAudio'])await op(s,'readwrite',o=>o.clear())}
 
 export const clear=s=>op(s,'readwrite',o=>o.clear());
 

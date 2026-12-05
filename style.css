@@ -120,3 +120,12 @@ html[data-theme=frosty] .browse-panel::before{content:'';display:block;height:va
 html[data-theme=frosty] #connectQuick{border-radius:999px}
 @media(max-width:650px){.toolbar{padding-top:7px;padding-bottom:7px}}
 
+
+/* Build 11: viewport-sized library rows. Spacer rows represent unmounted data. */
+.virtual-window>.virtual-gap{border:0!important;padding:0!important;background:transparent!important;pointer-events:none}
+.track-table .virtual-gap td{padding:0!important;border:0!important;line-height:0;font-size:0}
+.track-table .virtual-row td{height:40px!important}
+.virtual-window>.browse-item.virtual-row{height:66px!important;min-height:66px;max-height:66px;margin-top:0!important;margin-bottom:0!important;box-sizing:border-box}
+
+#content,.browse-panel,#queuePanel{overflow-anchor:none}
+.virtual-window>.queue-row.virtual-row{height:52px;min-height:52px;max-height:52px;box-sizing:border-box}
