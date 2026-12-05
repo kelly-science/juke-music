@@ -119,3 +119,4 @@ html[data-theme=frosty] .browse-panel::before{content:'';display:block;height:va
 #connectQuick:hover{background:var(--hover)}
 html[data-theme=frosty] #connectQuick{border-radius:999px}
 @media(max-width:650px){.toolbar{padding-top:7px;padding-bottom:7px}}
+

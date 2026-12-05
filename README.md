@@ -1,4 +1,4 @@
-# Juke Music 0.1.8
+# Juke Music 0.1.9
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -64,3 +64,11 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Restored missing resetMixes and openMixes helpers removed in Build 7. The missing reset blocked library activation, credential persistence and demo/sign-out transitions.
 - Library startup falls back to live Plex sync if local cache initialization fails; validates cached snapshots and isolates playback restoration failures. Remember sign-in remains opt-in. Existing database and cache keys are preserved.
 - Version and service worker bumped; no storage reset needed.
+
+## 0.1.9 — Build 10
+- Stable bounded 48 MB in-memory artwork URLs, 512 MB persistent artwork cap, deduplicated reads/fetches, cached recent views and playlist snapshots, shared sort collator.
+- Opt-in full album artwork prefetch during sync or on demand; one background request at a time; cache limits still apply.
+- Optional rolling queue cache (current track plus 2/5/10/20 upcoming tracks), separate 250 MB disposable audio store, selected streaming quality, playback prefers explicit offline downloads then cached queue audio. App must remain open for prefetch.
+- Browser persistence request, quota estimate, eviction of disposable caches only, bounded downloads, quota retry. Explicit downloads and metadata are never automatically evicted by this app. Browser may still clear site storage. IndexedDB upgrade preserves existing stores.
+- Full artwork prefetch skips already-saved keys and does not evict existing media just to fill the cache. If space runs out, further artwork is skipped; normal browsing can still replace older artwork.
+- Validation: syntax checks and fixture-based cache logic tests passed. Browser navigation was blocked by environment policy; live Plex, Safari and end-to-end playback were not verified.
