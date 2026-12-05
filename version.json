@@ -1,6 +1,6 @@
 {
-  "version": "0.1.18",
-  "build": 19,
+  "version": "0.1.19",
+  "build": 20,
   "name": "Juke Music",
-  "notes": "In-canvas categorized settings and more distinct artwork control accents"
+  "notes": "Classic column browser, resizable columns, Reset Columns and new app icon"
 }
