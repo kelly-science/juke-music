@@ -93,3 +93,9 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Save Mix stores a reusable recipe in existing IndexedDB metadata, scoped to the current library/account. Save to Plex creates a normal audio playlist containing the generated songs (not a Plexamp station).
 - Continuous mode generates successive two-hour batches from the same candidate pool as playback reaches the end, while the current app session is open. It may repeat songs across batches. Clearing/replacing the queue stops continuous mode. The existing rolling audio cache covers queued songs.
 - No database schema change; existing themes, preferences, credentials and downloads are retained.
+
+## 0.1.13 — Build 14
+- Short lists have lightweight rubber-band feedback for touch and wheel gestures; reduced-motion preference disables it.
+- Up Next displays only upcoming songs, retaining the internal sequence for Previous and Repeat.
+- Create a regular Plex playlist with at least one song, add songs from the song menu, and rename, remove or reorder entries via Edit Playlist. Smart playlist membership is managed by Plex. Playlist writes require connectivity and are not queued offline.
+- No database migration.

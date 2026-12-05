@@ -582,3 +582,19 @@ html:is([data-theme=frosty],[data-theme=frosty-light]) .mix-seed:hover:not([aria
 html:is([data-theme=frosty],[data-theme=frosty-light]) .mix-field input[type=text]{border:0;background:var(--pill-idle);border-radius:10px}
 html[data-theme=leopard] .mix-seed[aria-pressed=true]{background:var(--leopard-selection,linear-gradient(#78a3d4,#376bb0));color:white}html[data-theme=leopard] .mix-seed:hover:not([aria-pressed=true]){background:var(--leopard-hover)}
 @media(max-width:760px){.mix-builder{display:flex;flex-direction:column;height:auto;min-height:100%}.mix-picker{border-right:0;border-bottom:1px solid var(--border)}.mix-seed-scroll{height:clamp(180px,34dvh,320px);flex:none}.mix-config{overflow:visible;padding-inline:16px}.mix-section-head{padding-inline:16px}}
+
+/* Build 14: small elastic travel for lists without overflow. Transforms never
+   add scroll height or alter virtual row sizing. Reduced motion disables it. */
+.bounce-active>*{translate:0 var(--short-bounce-y,0px)}
+.bounce-return>*{transition:translate 400ms cubic-bezier(.18,1.32,.4,1)!important}
+@media(prefers-reduced-motion:reduce){.bounce-active>*{translate:none!important;transition:none!important}}
+.playlist-dialog{width:min(650px,calc(100vw - 26px))}
+.playlist-picker{max-height:min(45dvh,420px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:7px;margin:10px 0}
+.playlist-choice,.playlist-edit-row{display:flex;align-items:center;gap:9px;padding:9px 8px;border-bottom:1px solid var(--border);min-width:0}
+.playlist-dialog .dialog-body .playlist-choice{display:flex;margin:0;font-weight:normal;cursor:pointer}
+.playlist-choice>div,.playlist-edit-row>div{flex:1;min-width:0}
+.playlist-choice strong,.playlist-choice small,.playlist-edit-row strong,.playlist-edit-row small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.playlist-choice:nth-child(even),.playlist-edit-row:nth-child(even){background:var(--stripe)}
+.playlist-dialog .dialog-body input[type=text]{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+html[data-theme=leopard] #editPlaylist{font-size:12px;padding:5px 8px;background:linear-gradient(#fafafa,#ddd);border:1px solid #aaa;border-radius:5px;color:#333}
+@media(max-width:650px){.playlist-edit-row{gap:5px;padding-inline:4px}.playlist-edit-row button{padding:5px 6px;font-size:11px}}
