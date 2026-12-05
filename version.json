@@ -1,6 +1,6 @@
 {
-  "version": "0.1.16",
-  "build": 17,
+  "version": "0.1.17",
+  "build": 18,
   "name": "Juke Music",
-  "notes": "Native scrolling, first-click Elastic Glass, Frosty sidebar header and draggable Up Next"
+  "notes": "Adaptive Color 2.0: perimeter-weighted glass, perceptual palette and contrast safeguards"
 }

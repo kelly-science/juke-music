@@ -1,3 +1,4 @@
+import {paletteFromPixels,mixRGB,ensureContrast} from './adaptive-color.js';
 import {builderViews,MAX_SEEDS,groupLibrary,assembleMix,discoverRelated} from './mix-builder.js';
 import * as media from './media-cache.js';import * as rolling from './queue-cache.js';
 import {shuffled,reorderUpcoming,nextIndex,upcomingEntries} from './queue.js';
@@ -75,26 +76,11 @@ const artCleanup=new MutationObserver(records=>{for(const record of records)for(
 function artIdentity(t){return t?.art?JSON.stringify([t.demo?'demo':cacheScope||client?.serverId||'',t.art]):''}
 // Adaptive Color: sample the existing decoded artwork once per album, never fetch again.
 const adaptivePalettes=new Map();let appliedAdaptiveKey='';
-const mixRGB=(a,b,w)=>a.map((v,i)=>Math.round(v*(1-w)+b[i]*w));
 const rgbCSS=(c,a=1)=>`rgba(${c.join(',')},${a})`;
 function extractAdaptivePalette(img){
   const canvas=document.createElement('canvas');canvas.width=48;canvas.height=48;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
-  ctx.drawImage(img,0,0,48,48);const px=ctx.getImageData(0,0,48,48).data;
-  const bins=Array.from({length:16},()=>({sum:[0,0,0],weight:0}));const neutral=[0,0,0];let neutralWeight=0;
-  for(let i=0;i<px.length;i+=4){const c=[px[i],px[i+1],px[i+2]],a=px[i+3]/255;if(a<.5)continue;
-    const hi=Math.max(...c),lo=Math.min(...c),d=hi-lo,l=(hi+lo)/510,sat=d/(255-Math.abs(hi+lo-255)||1);
-    if(l>.08&&l<.94){for(let j=0;j<3;j++)neutral[j]+=c[j]*a;neutralWeight+=a}
-    if(d<18||sat<.15||l<.075||l>.95)continue;
-    let h=hi===c[0]?(c[1]-c[2])/d:hi===c[1]?2+(c[2]-c[0])/d:4+(c[0]-c[1])/d;h=(h+6)%6;
-    const bin=bins[Math.floor(h/6*16)%16],w=a*(.4+.6*sat)*(.5+.5*Math.sin(Math.PI*l));
-    for(let j=0;j<3;j++)bin.sum[j]+=c[j]*w;bin.weight+=w;
-  }
-  const ranked=bins.map((b,i)=>({...b,i})).sort((a,b)=>b.weight-a.weight);
-  const first=ranked[0],mean=b=>b.sum.map(v=>Math.round(v/b.weight));
-  if(!first.weight){const gray=neutralWeight?neutral.map(v=>Math.round(v/neutralWeight)):[120,124,132];return {accent:gray,glass:gray}}
-  const second=ranked.find(b=>{const d=Math.abs(b.i-first.i);return Math.min(d,16-d)>=3&&b.weight>=first.weight*.16});
-  return {accent:mean(first),glass:second?mean(second):mean(first)};
+  ctx.drawImage(img,0,0,48,48);return paletteFromPixels(ctx.getImageData(0,0,48,48).data,48,48);
 }
 function clearAdaptive(){document.documentElement.removeAttribute('data-adaptive-color');appliedAdaptiveKey='';$('adaptivePalette').hidden=true}
 function applyAdaptive(key,p){
@@ -104,9 +90,13 @@ function applyAdaptive(key,p){
   const {accent,glass}=p,root=document.documentElement;
   const muted=(n,w)=>mixRGB([n,n,n+3],glass,w),control=(n,w)=>mixRGB([n,n,n+3],accent,w);
   const lightSurface=(n,w)=>mixRGB([n,n,Math.min(255,n+2)],glass,w),lightControl=(n,w)=>mixRGB([n,n,Math.min(255,n+2)],accent,w);
-  // Preserve readable dark text and stronger, darker active glyphs on pale surfaces.
-  const lightLit=mixRGB(accent,[18,25,36],.60);
-  const colors=theme==='frosty-light'?{list:rgbCSS(lightSurface(250,.055)),stripe:rgbCSS(lightSurface(241,.075)),sidebar:rgbCSS(lightSurface(235,.13)),artists:rgbCSS(lightSurface(241,.11)),albums:rgbCSS(lightSurface(246,.085)),frost:rgbCSS(lightSurface(245,.16),.80),header:rgbCSS(lightSurface(250,.17),.76),heading:rgbCSS(lightSurface(245,.10),.94),dialog:rgbCSS(lightSurface(251,.08),.97),pill:rgbCSS(lightControl(239,.29)),idle:rgbCSS(lightControl(247,.17)),hover:rgbCSS(lightControl(245,.13)),lit:rgbCSS(lightLit)}:{list:rgbCSS(muted(25,.17)),stripe:rgbCSS(muted(31,.17)),sidebar:rgbCSS(muted(40,.23)),artists:rgbCSS(muted(34,.21)),albums:rgbCSS(muted(29,.19)),frost:rgbCSS(muted(36,.30),.76),header:rgbCSS(muted(36,.33),.68),heading:rgbCSS(muted(35,.24),.91),dialog:rgbCSS(muted(37,.24),.96),pill:rgbCSS(control(53,.48)),idle:rgbCSS(control(38,.32)),hover:rgbCSS(control(43,.35)),lit:rgbCSS(mixRGB(accent,[255,255,255],.53))};
+  // Keep the existing subdued glass materials; constrain accents against
+  // the actual generated surfaces rather than assuming all artwork is alike.
+  const light=theme==='frosty-light',white=[255,255,255],black=[0,0,0];
+  const pill=light?lightControl(239,.29):ensureContrast(control(53,.48),[white,[233,233,237]],4.5,black);
+  const surfaces=light?[lightSurface(250,.055),lightSurface(241,.075),lightSurface(235,.13),lightSurface(241,.11),lightSurface(246,.085),lightSurface(245,.16),lightSurface(250,.17),lightControl(247,.17),lightControl(245,.13),pill]:[muted(25,.17),muted(31,.17),muted(40,.23),muted(34,.21),muted(29,.19),muted(36,.30),muted(36,.33),control(38,.32),control(43,.35),pill];
+  const lit=ensureContrast(light?mixRGB(accent,[18,25,36],.60):mixRGB(accent,white,.53),surfaces,4.5,light?black:white);
+  const colors=light?{list:rgbCSS(lightSurface(250,.055)),stripe:rgbCSS(lightSurface(241,.075)),sidebar:rgbCSS(lightSurface(235,.13)),artists:rgbCSS(lightSurface(241,.11)),albums:rgbCSS(lightSurface(246,.085)),frost:rgbCSS(lightSurface(245,.16),.80),header:rgbCSS(lightSurface(250,.17),.76),heading:rgbCSS(lightSurface(245,.10),.94),dialog:rgbCSS(lightSurface(251,.08),.97),pill:rgbCSS(pill),idle:rgbCSS(lightControl(247,.17)),hover:rgbCSS(lightControl(245,.13)),lit:rgbCSS(lit)}:{list:rgbCSS(muted(25,.17)),stripe:rgbCSS(muted(31,.17)),sidebar:rgbCSS(muted(40,.23)),artists:rgbCSS(muted(34,.21)),albums:rgbCSS(muted(29,.19)),frost:rgbCSS(muted(36,.30),.76),header:rgbCSS(muted(36,.33),.68),heading:rgbCSS(muted(35,.24),.91),dialog:rgbCSS(muted(37,.24),.96),pill:rgbCSS(pill),idle:rgbCSS(control(38,.32)),hover:rgbCSS(control(43,.35)),lit:rgbCSS(lit)};
   for(const [k,v] of Object.entries(colors))root.style.setProperty('--adaptive-'+k,v);
   root.dataset.adaptiveColor='on';appliedAdaptiveKey=paletteKey;
   $('controlSwatch').style.setProperty('--swatch',rgbCSS(accent));$('glassSwatch').style.setProperty('--swatch',rgbCSS(glass));$('adaptivePalette').hidden=false;

@@ -115,3 +115,9 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Sidebar navigation retains button elements during view switches, and both Frosty themes scroll sidebar content behind the glass title bar.
 - Up Next supports pointer drag handles, auto-scroll, and keyboard Up/Down reordering. The playing track and played prefix are preserved; manual order becomes the shuffle baseline.
 - Existing storage schema and Plex integration are unchanged.
+
+## 0.1.17 — Build 18
+- Adaptive Color 2.0: separate full-artwork control accent and weighted outer 18% glass tint, using perceptual OKLab clustering. Small accent details are filtered by coverage; neutral colors remain eligible and matching hues are allowed.
+- Conservative detection of narrow, uniform black/white artwork frames with a clear interior boundary. Ambiguous or colored frames are retained.
+- Contrast safeguards adjust active glyph colors and dark filled controls against computed palette surfaces. Actual translucent compositing depends on browser and underlying content.
+- Existing 48px artwork sample, 64-entry in-memory palette cache, theme restrictions and stored preferences remain unchanged. No new network requests or database migration.
