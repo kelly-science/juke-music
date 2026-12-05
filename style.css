@@ -583,11 +583,12 @@ html:is([data-theme=frosty],[data-theme=frosty-light]) .mix-field input[type=tex
 html[data-theme=leopard] .mix-seed[aria-pressed=true]{background:var(--leopard-selection,linear-gradient(#78a3d4,#376bb0));color:white}html[data-theme=leopard] .mix-seed:hover:not([aria-pressed=true]){background:var(--leopard-hover)}
 @media(max-width:760px){.mix-builder{display:flex;flex-direction:column;height:auto;min-height:100%}.mix-picker{border-right:0;border-bottom:1px solid var(--border)}.mix-seed-scroll{height:clamp(180px,34dvh,320px);flex:none}.mix-config{overflow:visible;padding-inline:16px}.mix-section-head{padding-inline:16px}}
 
-/* Build 14: small elastic travel for lists without overflow. Transforms never
-   add scroll height or alter virtual row sizing. Reduced motion disables it. */
-.bounce-active>*{translate:0 var(--short-bounce-y,0px)}
-.bounce-return>*{transition:translate 400ms cubic-bezier(.18,1.32,.4,1)!important}
-@media(prefers-reduced-motion:reduce){.bounce-active>*{translate:none!important;transition:none!important}}
+/* Build 16: damped short-list bounce. Clip temporary translated overflow so
+   wheel gestures cannot create a real scroll offset. The frame loop unlocks
+   the scrollport as soon as it settles or the list becomes scrollable. */
+.bounce-active{overflow-y:hidden!important;overscroll-behavior-y:contain}
+.bounce-active>*{translate:0 var(--short-bounce-y,0px);transition-property:none!important}
+@media(prefers-reduced-motion:reduce){.bounce-active>*{translate:none!important}}
 .playlist-dialog{width:min(650px,calc(100vw - 26px))}
 .playlist-picker{max-height:min(45dvh,420px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:7px;margin:10px 0}
 .playlist-choice,.playlist-edit-row{display:flex;align-items:center;gap:9px;padding:9px 8px;border-bottom:1px solid var(--border);min-width:0}

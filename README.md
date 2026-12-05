@@ -104,3 +104,8 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Artist and album context menus (right click, trackpad secondary click, keyboard context menu, touch long press), including full-collection playback, queue insertion, Plex playlist addition, native artist radio and offline downloads.
 - Song context menus add Plex sonic similarity playback. Radio loads the server's initial queue window, not a continuous station. Plex discovery availability depends on server configuration.
 - Bulk playlist writes use batches of up to 500 songs. Interrupted writes may partially succeed; inspect Plex before retrying. Bulk offline downloads are sequential, cancellable and subject to existing safe storage limits.
+
+## 0.1.15 — Build 16
+- Short-list bounce uses a damped frame-based spring with up to 48px travel. Wheel input is passive and bounded; touch retains direct rubber-band feedback.
+- Temporary translated overflow is clipped and the bounce resets on focus loss, backgrounding, pointer interaction, reduced-motion changes or a list becoming scrollable.
+- No changes to Plex, playlists, queues or the storage schema.

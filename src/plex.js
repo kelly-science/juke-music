@@ -2,7 +2,7 @@
 const CLOUD='https://plex.tv/api/v2';
 export const clientId=localStorage.getItem('juke.client')||crypto.randomUUID();
 localStorage.setItem('juke.client',clientId);
-const headers={'Accept':'application/json','X-Plex-Client-Identifier':clientId,'X-Plex-Product':'Juke Music','X-Plex-Version':'0.1.14','X-Plex-Platform':'Web','X-Plex-Device':'Browser','X-Plex-Device-Name':'Juke Music'};
+const headers={'Accept':'application/json','X-Plex-Client-Identifier':clientId,'X-Plex-Product':'Juke Music','X-Plex-Version':'0.1.15','X-Plex-Platform':'Web','X-Plex-Device':'Browser','X-Plex-Device-Name':'Juke Music'};
 export async function request(url,token='',options={}){const {timeout=15000,signal,...init}=options;const controller=new AbortController();const abort=()=>controller.abort();if(signal?.aborted)abort();signal?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,timeout);try{const r=await fetch(url,{...init,signal:controller.signal,cache:'no-store',credentials:'omit',headers:{...headers,...(token?{'X-Plex-Token':token}:{}),...init.headers}});if(!r.ok)throw Error(`Plex returned HTTP ${r.status}`);const body=await r.text();return body.trim()?JSON.parse(body):{}}catch(e){if(e.name==='AbortError')throw Error('Plex request timed out or was canceled');if(e instanceof TypeError)throw Error('Cannot reach Plex. Check HTTPS, CORS, browser local network permission and server connectivity.');throw e}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}}
 export async function createPin(){return request(`${CLOUD}/pins?strong=true`,'',{method:'POST'})}
 export function authUrl(pin){return 'https://app.plex.tv/auth#?'+new URLSearchParams({clientID:clientId,code:pin.code,'context[device][product]':'Juke Music'})}

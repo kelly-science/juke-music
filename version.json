@@ -1,1 +1,1 @@
-{"version": "0.1.14", "build": 15, "name": "Juke Music", "notes": "Artist and album context menus, Plex radio and similar tracks, collection downloads"}
+{"version": "0.1.15", "build": 16, "name": "Juke Music", "notes": "Hotfix: softer elastic scrolling and non-blocking wheel input"}
