@@ -99,3 +99,8 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Up Next displays only upcoming songs, retaining the internal sequence for Previous and Repeat.
 - Create a regular Plex playlist with at least one song, add songs from the song menu, and rename, remove or reorder entries via Edit Playlist. Smart playlist membership is managed by Plex. Playlist writes require connectivity and are not queued offline.
 - No database migration.
+
+## 0.1.14 — Build 15
+- Artist and album context menus (right click, trackpad secondary click, keyboard context menu, touch long press), including full-collection playback, queue insertion, Plex playlist addition, native artist radio and offline downloads.
+- Song context menus add Plex sonic similarity playback. Radio loads the server's initial queue window, not a continuous station. Plex discovery availability depends on server configuration.
+- Bulk playlist writes use batches of up to 500 songs. Interrupted writes may partially succeed; inspect Plex before retrying. Bulk offline downloads are sequential, cancellable and subject to existing safe storage limits.
