@@ -1,4 +1,4 @@
-# Juke Music 0.1.10
+# Juke Music 0.1.11
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -78,3 +78,11 @@ The browser client is newly implemented from the prior Juke architecture, not a 
 - Plex 256px JPEG thumbnails replace original artwork requests. Existing artwork can be cleared separately in Settings to reclaim space; old artwork remains available as an offline fallback. Prefetch is optional.
 - Removed the full-content opacity animation on navigation. Existing audio caches and sign-in are retained. Sign-out now clears temporary queue audio as well.
 - On upgrade, automatic bulk artwork prefetch is switched off once (can be re-enabled). The in-memory image URL cache is also limited to 256 entries. Large queues are virtualized.
+
+## 0.1.11 — Build 12: Approved design release
+- Integrated standalone design preview v26 into the production modules, retaining the original Plex authorization, browser database, library caches, offline downloads and session storage keys.
+- Five themes: Classic Light, Classic Dark, Frosty, Frosty Light and Leopard. Frosty themes support optional Adaptive Color and Elastic Glass feedback. Leopard uses metallic playback controls and custom colored sidebar artwork.
+- Direct song playback, queue replacement confirmation, clear queue and a speaker indicator in place of song-row selection. Fixed virtual row striping.
+- Double-tap/pinch zoom suppression where supported; normal scrolling and editable-field selection remain available. Browser accessibility overrides can still apply.
+- New orange speaker PWA icon at 192px, 512px and 180px Apple touch size. Existing installations may retain the old icon until reinstalled.
+- Updated app version and service-worker shell cache. Existing preferences are retained; fresh installs default to Leopard.
