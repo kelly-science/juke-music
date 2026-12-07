@@ -1,6 +1,6 @@
 {
-  "version": "0.1.19",
-  "build": 20,
+  "version": "0.1.20",
+  "build": 21,
   "name": "Juke Music",
-  "notes": "Classic column browser, resizable columns, Reset Columns and new app icon"
+  "notes": "Automatic secure Plex endpoint failover and playback recovery"
 }
