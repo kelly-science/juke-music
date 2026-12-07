@@ -1,4 +1,4 @@
-# Juke Music 0.1.20
+# Juke Music 0.1.21
 A standalone, installable, iTunes-inspired Plex music player. No npm dependencies, build step or application server required. This initial foundation uses native JavaScript modules so GitHub Pages can serve the project directly.
 
 ## GitHub Desktop deployment
@@ -135,3 +135,6 @@ Settings now opens in the main canvas, with Appearance, Playback, Plex Connectio
 
 ## Build 21 — remote connection recovery
 Plex account sign-in enables automatic rediscovery of the same server's HTTPS local, remote and relay endpoints. The remembered endpoint is checked when opening the library; network changes and failed read requests trigger recovery. Settings → Plex Connection shows the selected endpoint type and offers Test / Reconnect Plex. Manual URL/token connections remain limited to that endpoint; use Plex account sign-in to enable discovery. No insecure HTTP fallback is introduced. Plex Relay may be bandwidth-limited; playback can use 320 kbps MP3 instead of original quality on relay or after a failed original-quality stream. Downloads still request their selected quality. Playback recovery is bounded and preserves the queue and position; autoplay policy can require pressing Play again. Native Plexamp can work even where browser CORS, TLS or private-network restrictions block Juke. Playlist writes are not automatically replayed.
+
+## Build 22 — global search
+Search All Music in the sidebar searches cached metadata in the active library, including artists, albums, songs and playlist names. The main Search page groups results with category tabs and See All. The toolbar field remains a current-view filter. No additional Plex network requests are required per keystroke.

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.20",
-  "build": 21,
+  "version": "0.1.21",
+  "build": 22,
   "name": "Juke Music",
-  "notes": "Automatic secure Plex endpoint failover and playback recovery"
+  "notes": "Global library search and independent current-view filter"
 }

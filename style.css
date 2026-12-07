@@ -780,3 +780,27 @@ html[data-theme=leopard] :is(.song-browser-table,.song-browser-fixed-header) .tr
 
 /* Preview v38: quiet resize targets; no hover tint, tooltip or idle resize cursor. */
 .song-column-divider:active{cursor:row-resize}
+
+/* Build 22: library-wide search is independent from the toolbar's view filter. */
+.global-search-sidebar{position:relative;margin:2px 6px 12px;min-width:0;color:var(--sub)}
+.global-search-sidebar>.glyph,.global-search-main-field>.glyph{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:var(--sub)}
+#globalSearchSidebar,#globalSearchMain{width:100%;padding:8px 10px 8px 34px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;min-width:0;user-select:text;-webkit-user-select:text}
+.global-search-sidebar.is-active input{border-color:var(--blue)}
+.global-search-page{padding:16px 20px 24px;max-width:1050px;width:100%;margin:0 auto;min-width:0}
+.global-search-main-field{position:relative;max-width:650px;margin-bottom:15px}
+#globalSearchMain{font-size:16px;padding-block:11px}
+.global-search-tabs{display:flex;gap:6px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}
+.global-search-tab{flex:none;border-radius:15px;padding:6px 11px}
+.global-search-section{margin:12px 0 20px;min-width:0}
+.global-search-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding:0 4px 8px}
+.global-search-section-head h2{font-size:16px}
+.global-search-section-head .track-link{color:var(--blue);font-weight:600}
+.global-search-rows>.global-search-row,.global-search-rows.virtual-window>.global-search-row.virtual-row{height:58px!important;min-height:58px;max-height:58px;width:100%;margin:0!important;box-sizing:border-box;text-align:left}
+.global-search-row .art,.global-search-playlist-art{width:40px;height:40px;flex:none;border-radius:5px}
+.global-search-playlist-art{display:grid;place-items:center;background:var(--chrome);color:var(--sub)}
+.global-search-playlist-art .glyph{width:22px;height:22px}
+.global-search-row .browse-label{flex:1;min-width:0}
+html:is([data-theme=frosty],[data-theme=frosty-light]) :is(#globalSearchSidebar,#globalSearchMain){background:var(--frost);border-color:var(--border);border-radius:18px}
+html[data-theme=leopard] .global-search-sidebar{margin-inline:12px}
+html[data-theme=leopard] :is(#globalSearchSidebar,#globalSearchMain){border-radius:18px;box-shadow:inset 0 1px 2px var(--shadow)}
+@media(max-width:800px){.global-search-page{padding:12px 12px 20px}}
