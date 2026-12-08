@@ -145,3 +145,6 @@ The existing top-right field searches the active music library and displays grou
 ### Build 24 — Pinned library and playlist artwork
 
 Settings → Appearance → Sidebar offers independent Show Pinned Library and Playlist Cover Artwork toggles (both default on). Hiding pins preserves library-scoped shortcuts. Disabling playlist covers restores regular sidebar glyphs. Plex playlist cover metadata is used when available, with a cached-track or glyph fallback. The Leopard search category strip and docked, animated Up Next panel are included.
+
+### Build 25 — Custom playlist covers
+Playlist covers prefer explicit Plex poster metadata, then the selected poster from the metadata posters endpoint, then the current metadata thumb and Plex composite. Playlist-specific cache keys include artwork metadata and a manual refresh revision. Settings → Library Cache → Refresh Playlist Covers refreshes playlist metadata and bypasses previous playlist thumbnails without clearing album art or downloaded audio. Fallback to cached track artwork or a playlist glyph if no server cover is available. Older cached playlist metadata is refreshed independently when opening a library. Server poster support varies.

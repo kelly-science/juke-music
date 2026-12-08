@@ -1,6 +1,6 @@
 {
-  "version": "0.1.23",
-  "build": 24,
+  "version": "0.1.24",
+  "build": 25,
   "name": "Juke Music",
-  "notes": "Pinned library, optional playlist covers, Leopard search and docked queue"
+  "notes": "Custom Plex playlist poster resolution and independent cover refresh"
 }
