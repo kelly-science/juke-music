@@ -1,6 +1,6 @@
 {
-  "version": "0.1.22",
-  "build": 23,
+  "version": "0.1.23",
+  "build": 24,
   "name": "Juke Music",
-  "notes": "Unified toolbar search with contextual mix filters"
+  "notes": "Pinned library, optional playlist covers, Leopard search and docked queue"
 }

@@ -141,3 +141,7 @@ Search All Music in the sidebar searches cached metadata in the active library, 
 
 ## Build 23 — unified toolbar search
 The existing top-right field searches the active music library and displays grouped results in the main canvas. The sidebar and duplicate main search fields are removed. Clear the search, press Escape in the field, or use Back to return to the originating view. Artist Mix Builder, Album Mix Builder and Mixes for You retain their contextual toolbar filters, identified by the field placeholder. Mix selections and draft settings are unchanged. No additional network requests or storage migration.
+
+### Build 24 — Pinned library and playlist artwork
+
+Settings → Appearance → Sidebar offers independent Show Pinned Library and Playlist Cover Artwork toggles (both default on). Hiding pins preserves library-scoped shortcuts. Disabling playlist covers restores regular sidebar glyphs. Plex playlist cover metadata is used when available, with a cached-track or glyph fallback. The Leopard search category strip and docked, animated Up Next panel are included.

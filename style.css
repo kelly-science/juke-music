@@ -795,3 +795,200 @@ html[data-theme=leopard] :is(.song-browser-table,.song-browser-fixed-header) .tr
 .global-search-playlist-art .glyph{width:22px;height:22px}
 .global-search-row .browse-label{flex:1;min-width:0}
 @media(max-width:800px){.global-search-page{padding:12px 12px 20px}}
+
+
+/* Leopard search category strip — iTunes-style inset selection. */
+html[data-theme=leopard] .global-search-page{max-width:none;padding:0 0 24px;margin:0;width:100%}
+html[data-theme=leopard] .global-search-tabs{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:safe center;gap:clamp(4px,1vw,16px);min-height:36px;padding:4px 12px;background:linear-gradient(#fdfdfd 0%,#f8f8f8 48%,#ededed 100%);border-bottom:1px solid #b3b3b3;box-shadow:inset 0 1px 0 #fff;scrollbar-width:none}
+html[data-theme=leopard] .global-search-tabs::-webkit-scrollbar{display:none}
+html[data-theme=leopard] .global-search-tab{flex:0 0 auto;min-height:26px;padding:3px 15px;border:1px solid transparent;border-radius:999px;background:transparent;color:#484848;font:700 14px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;text-shadow:0 1px 0 #fff;box-shadow:none;filter:none;transform:none;white-space:nowrap}
+html[data-theme=leopard] .global-search-tab:hover{color:#242424;background:#00000006}
+html[data-theme=leopard] .global-search-tab[aria-pressed=true]{color:#3b3b3b;border-color:#aaa;background:linear-gradient(#c9c9c9 0%,#d9d9d9 35%,#ededed 100%);box-shadow:inset 0 1px 2px #00000036,0 1px 0 #ffffffbf;text-shadow:0 1px 0 #ffffffb0}
+html[data-theme=leopard] .global-search-tab .global-search-count{display:none}
+html[data-theme=leopard] .global-search-results{max-width:1050px;margin:0 auto;padding:0 20px}
+@media(max-width:800px){html[data-theme=leopard] .global-search-results{padding:0 12px}html[data-theme=leopard] .global-search-tab{padding-inline:10px}}
+
+
+/* Preview v40 — Leopard queue docked as an iTunes-style right panel. */
+html[data-theme=leopard] #queuePanel{
+  position:relative;
+  top:auto;
+  right:auto;
+  bottom:auto;
+  left:auto;
+  width:352px;
+  max-height:none;
+  min-height:0;
+  height:auto;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:linear-gradient(#f8f8f8,#ececec);
+  border-left:1px solid #b9b9b9;
+  border-top:0;
+  border-right:0;
+  border-bottom:0;
+  border-radius:0;
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.85);
+}
+html[data-theme=leopard] #queuePanel[hidden]{display:none!important}
+html[data-theme=leopard] .panel-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:8px 10px;
+  padding:12px 14px 8px;
+  background:linear-gradient(#f8f8f8,#ededed);
+  border-bottom:1px solid #c9c9c9;
+  border-radius:0;
+}
+html[data-theme=leopard] .queue-head-main{min-width:0}
+html[data-theme=leopard] .panel-head h2{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.1;
+  color:#2b2b2b;
+}
+html[data-theme=leopard] #queueMeta{
+  margin-top:3px;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.2;
+  color:#737373;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+html[data-theme=leopard] #clearQueue{
+  padding:6px 14px;
+  border-radius:7px;
+  border:1px solid #0f63bc;
+  background:linear-gradient(#49a9ff,#1676df);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.1;
+  text-shadow:0 -1px 0 rgba(0,0,0,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 1px 1px rgba(0,0,0,.08);
+}
+html[data-theme=leopard] #clearQueue:disabled{opacity:.55;filter:saturate(.7)}
+html[data-theme=leopard] #queueSortBar{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:8px 14px;
+  background:linear-gradient(#f7f7f7,#efefef);
+  border-bottom:1px solid #d8d8d8;
+  color:#707070;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+}
+html[data-theme=leopard] #queueSortBar .caret{
+  display:inline-block;
+  width:0;height:0;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+  border-top:6px solid #8c8c8c;
+  margin-top:1px;
+}
+html[data-theme=leopard] #queueList{flex:1;min-height:0;overflow:auto;background:#f7f7f7}
+html[data-theme=leopard] .queue-row{
+  display:grid;
+  grid-template-columns:22px 48px minmax(0,1fr) 16px 16px;
+  align-items:center;
+  gap:8px;
+  min-height:56px;
+  padding:6px 10px;
+  border-bottom:1px solid #d9d9d9;
+  background:linear-gradient(#f8f8f8,#f3f3f3);
+}
+html[data-theme=leopard] .queue-number{text-align:right;color:#6d6d6d;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+html[data-theme=leopard] .queue-row .art{width:48px;height:48px;border-radius:2px;border:1px solid rgba(0,0,0,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-theme=leopard] .queue-row>div:nth-child(3){min-width:0}
+html[data-theme=leopard] .queue-row strong{display:block;font-size:14px;font-weight:600;line-height:1.2;color:#212121}
+html[data-theme=leopard] .queue-row small{display:block;margin-top:2px;font-size:14px;font-weight:400;line-height:1.2;color:#6b6b6b}
+html[data-theme=leopard] .queue-row .queue-grip,
+html[data-theme=leopard] .queue-row>button:last-child{width:16px;min-height:32px;padding:0;border:0;background:transparent;box-shadow:none;color:#8a8a8a}
+html[data-theme=leopard] .queue-row .queue-grip{opacity:.35}
+html[data-theme=leopard] .queue-row>button:last-child{font-size:15px;line-height:1;opacity:.45}
+html[data-theme=leopard] .queue-row:not(.active):hover{background:linear-gradient(#eceff2,#dde2e7)}
+html[data-theme=leopard] .queue-row.active,html[data-theme=leopard] .queue-row.active:hover{background:var(--leopard-selection)}
+html[data-theme=leopard] .queue-row.active :is(.queue-number,strong){color:#fff}
+html[data-theme=leopard] .queue-row.active small{color:rgba(255,255,255,.92)}
+html[data-theme=leopard] .queue-row.active .queue-grip,html[data-theme=leopard] .queue-row.active>button:last-child{color:rgba(255,255,255,.88)}
+html[data-theme=leopard] .empty{padding:26px 18px;color:#6f6f6f;text-align:center;font-size:13px}
+@media(max-width:1100px){html[data-theme=leopard] #queuePanel{width:320px}}
+@media(max-width:900px){html[data-theme=leopard] #queuePanel{width:300px}}
+@media(max-width:800px){html[data-theme=leopard] #queuePanel{position:absolute;right:0;top:0;bottom:0;width:min(320px,46vw);border-left:1px solid #b9b9b9;background:linear-gradient(#f8f8f8,#ececec)}}
+@media(max-width:650px){html[data-theme=leopard] #queuePanel{position:absolute;left:auto;right:0;width:min(100%,360px)}}
+
+
+/* v43: synchronized dock resize and precomputed song-column animations. */
+html:not([data-theme=leopard]) :is(.queue-number,#queueMeta,#queueSortBar){display:none}
+.queue-row>div:nth-child(2){flex:none;cursor:default}
+.queue-row>.queue-track-copy{flex:1;min-width:0;cursor:pointer}
+html[data-theme=leopard] #queuePanel{--queue-dock-width:352px;width:var(--queue-dock-width);min-width:0;animation:none!important;transition:none!important;transform:none;}
+html[data-theme=leopard] #queuePanel > *{width:calc(var(--queue-dock-width) - 1px);flex-shrink:0;}
+html[data-theme=leopard] #queuePanel > #queueList{flex:1 1 0;overflow-anchor:none;overflow-x:hidden;}
+html[data-theme=leopard] #queuePanel.queue-sliding{contain:layout paint;}
+@media(max-width:800px){html[data-theme=leopard] #queuePanel.queue-sliding{position:absolute;top:0;bottom:0;right:0;left:auto;z-index:8;will-change:transform;}}
+html[data-theme=leopard] #queuePanel.queue-collapsed{pointer-events:none;}
+html[data-theme=leopard] .queue-row,html[data-theme=leopard] .virtual-window>.queue-row.virtual-row{height:62px;min-height:62px;max-height:62px;padding:6px 10px;box-sizing:border-box;}
+html[data-theme=leopard] .queue-row .art{align-self:center;}
+@media(max-width:1100px){html[data-theme=leopard] #queuePanel{--queue-dock-width:320px}}
+@media(max-width:900px){html[data-theme=leopard] #queuePanel{--queue-dock-width:300px}}
+@media(max-width:800px){html[data-theme=leopard] #queuePanel{--queue-dock-width:min(320px,46vw)}}
+@media(max-width:650px){html[data-theme=leopard] #queuePanel{--queue-dock-width:min(100vw,360px)}}
+
+
+/* Preview v46 — library-scoped Pinned shortcuts. */
+#nav .pin-heading{display:flex;align-items:center;gap:4px;margin:15px 8px 6px;color:var(--sub)}
+#nav .pin-heading button{border:0;background:none;box-shadow:none;color:inherit;padding:0;filter:none;transform:none}
+#nav .pin-heading .pin-heading-label{flex:1;text-align:left;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#nav .pin-heading-label[aria-current=page]{color:var(--text)}
+#nav .pin-collapse{padding:3px 6px}
+#nav .pin-collapse .glyph{width:13px;height:13px;transition:transform .15s ease}
+#nav .pin-collapse[aria-expanded=false] .glyph{transform:rotate(-90deg)}
+#nav .pin-item{min-height:46px;gap:8px;position:relative;white-space:nowrap;padding-top:5px;padding-bottom:5px}
+#nav .pin-item .pin-thumb{position:relative;flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center}
+#nav .pin-item .pin-thumb .art,#nav .pin-item .pin-thumb .pin-placeholder{width:26px;height:26px;border-radius:4px;overflow:hidden;font-size:13px;box-shadow:0 1px 1px var(--shadow);border:1px solid color-mix(in srgb,var(--border) 80%, transparent)}
+#nav .pin-item .pin-thumb .pin-placeholder{display:grid;place-items:center;background:var(--stripe);color:var(--sub)}
+#nav .pin-item .pin-thumb .pin-badge{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 2px var(--shadow);color:var(--sub)}
+#nav .pin-item .pin-thumb .pin-badge .glyph{width:9px;height:9px}
+#nav .pin-item .pin-label{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;gap:2px;overflow:hidden}
+#nav .pin-item .pin-label strong,#nav .pin-item .pin-label small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
+#nav .pin-item .pin-label strong{font-size:inherit;font-weight:inherit}
+#nav .pin-item .pin-label small{font-size:10px;font-weight:400;opacity:.7}
+#nav .pin-item.pin-dragging{opacity:.5}
+#nav .pin-item.pin-drop-before{box-shadow:inset 0 2px var(--blue)!important}
+#nav .pin-item.pin-drop-after{box-shadow:inset 0 -2px var(--blue)!important}
+#nav .pin-empty{font-size:11px;color:var(--sub);padding:4px 14px 9px;line-height:1.4}
+html[data-theme=leopard] #nav .pin-heading{margin:14px 12px 5px;color:#72808b}
+html[data-theme=leopard] #nav .pin-heading .pin-heading-label{font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.035em;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+html[data-theme=leopard] #nav .pin-item{min-height:49px}
+html[data-theme=leopard] #nav .pin-item .pin-thumb{flex-basis:28px;width:28px;height:28px}
+html[data-theme=leopard] #nav .pin-item .pin-thumb .art,html[data-theme=leopard] #nav .pin-item .pin-thumb .pin-placeholder{width:28px;height:28px;border-radius:3px;border-color:#b5b5b5;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 1px rgba(0,0,0,.06)}
+html[data-theme=leopard] #nav .pin-item .pin-thumb .pin-badge{background:linear-gradient(#fdfdfd,#ededed);border-color:#b5b5b5;color:#5f6b76;box-shadow:0 1px 1px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.85)}
+html[data-theme=leopard] #nav .pin-item .pin-label strong{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;font-weight:600}
+html[data-theme=leopard] #nav .pin-item .pin-label small{font-size:11px}
+.pinned-page{padding:24px;min-height:100%;}
+.pinned-page .cards{padding:0;align-items:start;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px}
+.pinned-card .art{position:relative}
+.pinned-card .pin-type{display:block;color:var(--sub);font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinned-card .pin-placeholder{display:grid;place-items:center;background:var(--stripe);color:var(--sub)}
+.pinned-card .pin-placeholder .glyph{width:42%;height:42%}
+@media(max-width:650px){.pinned-page{padding:15px}.pinned-page .cards{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:15px}}
+
+/* v46 — regular playlist artwork in the sidebar. */
+#nav .playlist-nav-item{min-height:42px;gap:8px;padding-block:5px}
+#nav .playlist-nav-art{width:28px;height:28px;flex:0 0 28px;border-radius:4px;overflow:hidden;font-size:13px;box-shadow:0 1px 1px var(--shadow);border:1px solid var(--border)}
+#nav .playlist-nav-art .glyph{width:18px;height:18px}
+#nav .playlist-nav-art.pin-placeholder{background:var(--stripe);color:var(--sub)}
+#nav .playlist-nav-item>span:last-child{min-width:0;flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=leopard] #nav .playlist-nav-art{border-radius:3px;border-color:#b5b5b5}
+#nav .pin-item .pin-thumb{touch-action:none}
+#nav :is(.pin-thumb,.playlist-nav-art) img{-webkit-user-drag:none;pointer-events:none}
+
