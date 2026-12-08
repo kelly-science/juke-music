@@ -138,3 +138,6 @@ Plex account sign-in enables automatic rediscovery of the same server's HTTPS lo
 
 ## Build 22 — global search
 Search All Music in the sidebar searches cached metadata in the active library, including artists, albums, songs and playlist names. The main Search page groups results with category tabs and See All. The toolbar field remains a current-view filter. No additional Plex network requests are required per keystroke.
+
+## Build 23 — unified toolbar search
+The existing top-right field searches the active music library and displays grouped results in the main canvas. The sidebar and duplicate main search fields are removed. Clear the search, press Escape in the field, or use Back to return to the originating view. Artist Mix Builder, Album Mix Builder and Mixes for You retain their contextual toolbar filters, identified by the field placeholder. Mix selections and draft settings are unchanged. No additional network requests or storage migration.
